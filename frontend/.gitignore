@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase credentials
+*firebase-adminsdk*.json
+*service-account*.json
+firebase-service-account.json
+
+# SMTP and private credentials
+mailtrap.json
+LuminalSecrets/
+*.pem
+*.key
+
+# Backups
+*.backup
+*.bak
+*_backup.php
+
+# Database dumps
+*.sql
+
+# Logs
+*.log
+logs/
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
