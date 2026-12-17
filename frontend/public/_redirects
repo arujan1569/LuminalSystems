@@ -1,1 +1,3 @@
+/api/pricing.php /mock/pricing.json 200
+/api/services.php /mock/services.json 200
 /* /index.html 200

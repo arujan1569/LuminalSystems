@@ -1,0 +1,4 @@
+
+
+
+{"success":true,"data":[{"plan_id":"1","plan_name":"Basic","price":"79000.00","description":"Starter package for individuals and small businesses.","billing_type":"one_time"},{"plan_id":"2","plan_name":"Pro","price":"199000.00","description":"Professional package for growing businesses.","billing_type":"one_time"},{"plan_id":"3","plan_name":"Enterprise","price":"499000.00","description":"Advanced custom software solutions for businesses.","billing_type":"one_time"}]}
