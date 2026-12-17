@@ -1,4 +1,4 @@
-import { API_BASE_URL } from '../config/api'
+﻿import { API_BASE_URL, DEMO_MODE } from '../config/api'
 
 import {
   createContext,
@@ -15,8 +15,13 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
 
-  // Verify PHP session
   const refreshAuth = useCallback(async () => {
+
+    if (DEMO_MODE) {
+      setUser(null)
+      setLoading(false)
+      return null
+    }
 
     try {
 
@@ -36,13 +41,11 @@ export function AuthProvider({ children }) {
       }
 
       setUser(result.user)
-
       return result.user
 
     } catch (error) {
 
       setUser(null)
-
       return null
 
     } finally {
@@ -53,15 +56,18 @@ export function AuthProvider({ children }) {
 
   }, [])
 
-  // Check login status when application starts
   useEffect(() => {
 
     refreshAuth()
 
   }, [refreshAuth])
 
-  // Logout customer
   const logout = useCallback(async () => {
+
+    if (DEMO_MODE) {
+      setUser(null)
+      return
+    }
 
     const response = await fetch(
       `${API_BASE_URL}/api/logout.php`,
@@ -82,7 +88,6 @@ export function AuthProvider({ children }) {
   }, [])
 
   return (
-
     <AuthContext.Provider
       value={{
         user,
@@ -91,16 +96,11 @@ export function AuthProvider({ children }) {
         logout
       }}
     >
-
       {children}
-
     </AuthContext.Provider>
-
   )
-
 }
 
-// Custom hook
 export function useAuth() {
 
   const context = useContext(AuthContext)
@@ -112,5 +112,4 @@ export function useAuth() {
   }
 
   return context
-
 }

@@ -1,4 +1,5 @@
-import { API_BASE_URL } from '../config/api'
+﻿import DemoAuthPage from './DemoAuthPage'
+import { API_BASE_URL, DEMO_MODE } from '../config/api'
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -255,7 +256,7 @@ setSuccess(
               to="/"
               className="mt-5 block text-center text-sm text-purple-400 hover:text-purple-300"
             >
-              Continue to Home →
+              Continue to Home â†’
             </Link>
           )}
 
@@ -269,4 +270,5 @@ setSuccess(
 
 }
 
-export default LoginPage
+export default DEMO_MODE ? DemoAuthPage : LoginPage
+

@@ -1,4 +1,4 @@
-import { API_BASE_URL } from '../config/api'
+import { API_BASE_URL, DEMO_MODE } from '../config/api'
 
 import { useState, useEffect } from 'react'
 
@@ -81,7 +81,9 @@ function Services() {
         setError('')
 
         const response = await fetch(
-          `${API_BASE_URL}/api/services.php`,
+          DEMO_MODE
+  ? '/mock/services.json'
+  : `${API_BASE_URL}/api/services.php`,
           { signal: controller.signal }
         )
 

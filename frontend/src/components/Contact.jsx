@@ -1,4 +1,4 @@
-import { API_BASE_URL } from '../config/api'
+import { API_BASE_URL, DEMO_MODE } from '../config/api'
 
 import { useState } from 'react'
 import {
@@ -37,6 +37,7 @@ const [submitted, setSubmitted] = useState(false)
 const [submitting, setSubmitting] = useState(false)
 
 const [error, setError] = useState('')
+const [demoSubmitted, setDemoSubmitted] = useState(false)
 
   
 async function handleSubmit(event) {
@@ -45,6 +46,13 @@ async function handleSubmit(event) {
 
   // Get the form element
   const form = event.currentTarget
+if (DEMO_MODE) {
+  setSubmitted(false)
+  setError('')
+  setDemoSubmitted(true)
+  form.reset()
+  return
+}
 
   // Collect customer information
   const formData = new FormData(form)
@@ -144,6 +152,20 @@ async function handleSubmit(event) {
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+{DEMO_MODE && (
+
+  <div
+    role="status"
+    className="mb-6 rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-4 text-sm text-yellow-300"
+  >
+
+    {demoSubmitted
+      ? 'Demo enquiry completed successfully. No email was sent and no information was saved.'
+      : 'Demonstration mode. Use sample information only. This form does not submit real enquiries.'}
+
+  </div>
+
+)}
 
               <div>
                 <label className="mb-2 block text-sm font-medium text-gray-300">

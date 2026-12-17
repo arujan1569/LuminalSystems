@@ -1,4 +1,5 @@
-import { API_BASE_URL } from '../config/api'
+﻿import { API_BASE_URL, DEMO_MODE } from '../config/api'
+import DemoAuthPage from './DemoAuthPage'
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -325,4 +326,5 @@ function RegisterPage() {
 
 }
 
-export default RegisterPage
+export default DEMO_MODE ? DemoAuthPage : RegisterPage
+

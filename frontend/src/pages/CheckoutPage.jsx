@@ -1,4 +1,5 @@
-import { API_BASE_URL } from '../config/api'
+﻿import { API_BASE_URL, DEMO_MODE } from '../config/api'
+import { DemoCheckoutPage } from './DemoOrderFlow'
 
 import { useState } from 'react'
 import { useLocation, Navigate, Link } from 'react-router-dom'
@@ -414,4 +415,5 @@ function CheckoutPage() {
 
 }
 
-export default CheckoutPage
+export default DEMO_MODE ? DemoCheckoutPage : CheckoutPage
+

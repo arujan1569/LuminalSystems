@@ -1,5 +1,4 @@
-import { API_BASE_URL } from '../config/api'
-
+import { API_BASE_URL, DEMO_MODE } from '../config/api'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -93,7 +92,9 @@ function Pricing() {
         setError('')
 
         const response = await fetch(
-  `${API_BASE_URL}/api/pricing.php`,
+DEMO_MODE
+  ? '/mock/pricing.json'
+  : `${API_BASE_URL}/api/pricing.php`,
   {
     method: 'GET',
     credentials: 'include',

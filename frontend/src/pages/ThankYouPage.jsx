@@ -1,4 +1,5 @@
-import { API_BASE_URL } from '../config/api'
+﻿import { API_BASE_URL, DEMO_MODE } from '../config/api'
+import { DemoThankYouPage } from './DemoOrderFlow'
 import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
@@ -701,4 +702,4 @@ function ThankYouPage() {
 
 }
 
-export default ThankYouPage
+export default DEMO_MODE ? DemoThankYouPage : ThankYouPage
