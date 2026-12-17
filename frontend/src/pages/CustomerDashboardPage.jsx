@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import { useState, useEffect } from 'react'
 
@@ -29,7 +30,7 @@ function CustomerDashboardPage() {
       setError('')
 
       const response = await fetch(
-        'http://localhost:8080/api/my_enquiries.php',
+        `${API_BASE_URL}/api/my_enquiries.php`,
         {
           method: 'GET',
           credentials: 'include'

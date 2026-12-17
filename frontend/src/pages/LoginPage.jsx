@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -39,7 +40,7 @@ function LoginPage() {
 
       // Send login request to PHP
       const response = await fetch(
-        'http://localhost:8080/api/login.php',
+        `${API_BASE_URL}/api/login.php`,
         {
           method: 'POST',
 

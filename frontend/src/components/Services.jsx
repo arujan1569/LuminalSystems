@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import { useState, useEffect } from 'react'
 
@@ -80,7 +81,7 @@ function Services() {
         setError('')
 
         const response = await fetch(
-          'http://localhost:8080/api/services.php',
+          `${API_BASE_URL}/api/services.php`,
           { signal: controller.signal }
         )
 

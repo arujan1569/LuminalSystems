@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -40,7 +41,7 @@ function RegisterPage() {
 
       // Send registration information to PHP
       const response = await fetch(
-        'http://localhost:8080/api/register.php',
+        `${API_BASE_URL}/api/register.php`,
         {
           method: 'POST',
 

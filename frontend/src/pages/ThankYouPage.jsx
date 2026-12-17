@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
@@ -13,7 +14,7 @@ import {
   Mail
 } from 'lucide-react'
 
-const API_URL = 'http://localhost:8080/api'
+const API_URL = `${API_BASE_URL}/api`
 
 function ThankYouPage() {
 

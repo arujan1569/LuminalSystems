@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import { useState } from 'react'
 import {
@@ -63,7 +64,7 @@ async function handleSubmit(event) {
 
     // Send information to PHP backend
     const response = await fetch(
-      'http://localhost:8080/api/contact.php',
+      `${API_BASE_URL}/api/contact.php`,
       {
         method: 'POST',
 

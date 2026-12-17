@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import {
   createContext,
@@ -20,7 +21,7 @@ export function AuthProvider({ children }) {
     try {
 
       const response = await fetch(
-        'http://localhost:8080/api/check_session.php',
+        `${API_BASE_URL}/api/check_session.php`,
         {
           method: 'GET',
           credentials: 'include'
@@ -63,7 +64,7 @@ export function AuthProvider({ children }) {
   const logout = useCallback(async () => {
 
     const response = await fetch(
-      'http://localhost:8080/api/logout.php',
+      `${API_BASE_URL}/api/logout.php`,
       {
         method: 'POST',
         credentials: 'include'

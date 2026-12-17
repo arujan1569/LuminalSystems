@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import { useState } from 'react'
 import { useLocation, Navigate, Link } from 'react-router-dom'
@@ -64,7 +65,7 @@ function CheckoutPage() {
 
       // Send payment request to PHP backend
       const response = await fetch(
-        'http://localhost:8080/api/create_epay_payment.php',
+        `${API_BASE_URL}/api/create_epay_payment.php`,
         {
           method: 'POST',
 

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api'
 
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -92,7 +93,7 @@ function Pricing() {
         setError('')
 
         const response = await fetch(
-  'http://localhost:8080/api/pricing.php',
+  `${API_BASE_URL}/api/pricing.php`,
   {
     method: 'GET',
     credentials: 'include',
