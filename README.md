@@ -176,4 +176,29 @@ https://github.com/arujan1569/LuminalSystems
 
 ---
 
+## Live Deployment
+
+Hosted Demo:
+https://luminalsystems.netlify.app/
+
+GitHub Repository:
+https://github.com/arujan1569/LuminalSystems
+
+### Deployment Architecture
+
+The React frontend is hosted on Netlify.
+
+The PHP and MySQL backend runs locally using XAMPP.
+
+The hosted version uses mock pricing and services data,
+simulated checkout, simulated account setup and simulated
+contact form submissions.
+
+Real customer authentication, ePay sandbox integration,
+Firebase Authentication and PHPMailer SMTP functionality
+are available in the local full-stack version.
+
+No actual payments, accounts or emails are created
+through the hosted demonstration.
+
 **Developed as part of the Luminal Systems Website Development Training Project.**
